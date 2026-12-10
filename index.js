@@ -59,6 +59,7 @@ function change_example(e) {
       },
   };
   universe = new Universe(examples[e.target.value]);
+  controls.time = universe.time;
   redraw();
 }
 
@@ -170,6 +171,7 @@ function upload(f) {
   reader.onload = (e) => {
     const info = JSON.parse(e.target.result);
     universe = new Universe(info);
+    controls.time = universe.time;
     redraw();
   };
 
